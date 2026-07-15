@@ -6,12 +6,12 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-sol_usd_oracle = "4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU"
-token_minter = "E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE"
+sol_usd_oracle = "9yDqzwz6JMQ7Ny2DfQnjcf9nyAvtVo7bwtTmgkriymWD"
+token_minter = "GenHvpz4LTyPmo5scRuKUihCHy12PjNDn2RvNiq5gniq"
 
 [programs.devnet]
-sol_usd_oracle = "4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU"
-token_minter = "E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE"
+sol_usd_oracle = "9yDqzwz6JMQ7Ny2DfQnjcf9nyAvtVo7bwtTmgkriymWD"
+token_minter = "GenHvpz4LTyPmo5scRuKUihCHy12PjNDn2RvNiq5gniq"
 
 [registry]
 url = "https://api.apr.dev"
