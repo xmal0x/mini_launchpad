@@ -1,5 +1,18 @@
 # Solana Mini Launchpad
 
+Адреса контрактов 
+ORACLE_PROGRAM_ID = "4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU";
+https://explorer.solana.com/address/4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU?cluster=devnet
+
+MINTER_PROGRAM_ID = "E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE";
+https://explorer.solana.com/address/E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE?cluster=devnet
+
+Токенs
+https://explorer.solana.com/tx/2YDkDGE5SMDXArXjMKvfA52VEKM82Nm2A2CdDQcYrXZpKaw5iy3K5aEM9VLbsRqTeADhpqZv5xxEZiK7VWmahf8D?cluster=devnet
+
+https://explorer.solana.com/address/4zzyaDwqeZoZtv7Mj3WAU9hDdTjx6coPuMyFRhUmY4U8?cluster=devnet
+https://explorer.solana.com/address/CVchHBcrGwqQxBPoWVjMZwYGq3auLNksSnZHS6Nc3EfB?cluster=devnet
+
 Учебный мини-лаунчпад на Solana + Anchor: два on-chain контракта (SOL/USD oracle и token minter), Rust backend для обновления цены и прослушки событий, а также Remix фронтенд (папка `frontend/`).
 
 ## Структура

@@ -4,16 +4,14 @@ use anchor_spl::{
     token::{self, Mint, MintTo, Token, TokenAccount},
 };
 use mpl_token_metadata::{
-    instructions::CreateMetadataAccountV3CpiBuilder,
-    types::DataV2,
-    ID as MPL_TOKEN_METADATA_ID,
+    instructions::CreateMetadataAccountV3CpiBuilder, types::DataV2, ID as MPL_TOKEN_METADATA_ID,
 };
 use sol_usd_oracle::{state::OracleState, PRICE_DECIMALS};
 
 pub const USD_DECIMALS: u8 = 6;
 pub const LAMPORTS_PER_SOL_U64: u64 = 1_000_000_000;
 
-declare_id!("E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE");
+declare_id!("GenHvpz4LTyPmo5scRuKUihCHy12PjNDn2RvNiq5gniq");
 
 #[program]
 pub mod token_minter {
@@ -70,7 +68,8 @@ pub mod token_minter {
             MinterError::OracleDecimalsMismatch
         );
 
-        let fee_lamports = compute_fee_lamports(ctx.accounts.config.mint_fee_usd, oracle_state.price)?;
+        let fee_lamports =
+            compute_fee_lamports(ctx.accounts.config.mint_fee_usd, oracle_state.price)?;
 
         // Transfer SOL fee from user to treasury
         system_program::transfer(
@@ -166,12 +165,13 @@ pub mod token_minter {
 fn compute_fee_lamports(mint_fee_usd: u64, price: u64) -> Result<u64> {
     require!(price > 0, MinterError::OraclePriceZero);
 
-    // TODO(student): convert the USD-denominated mint fee into lamports.
-    // Both `mint_fee_usd` and `price` use 6 decimal places, so the formula is:
-    // fee_lamports = mint_fee_usd * LAMPORTS_PER_SOL / price
-    // Keep the integer math and overflow protection from the production version.
-    let _ = (mint_fee_usd, price);
-    todo!("student task: implement fee conversion");
+    let fee_lamports = (mint_fee_usd as u128)
+        .checked_mul(LAMPORTS_PER_SOL_U64 as u128)
+        .ok_or(MinterError::MathOverflow)?
+        .checked_div(price as u128)
+        .ok_or(MinterError::MathOverflow)?;
+
+    Ok(fee_lamports as u64)
 }
 
 #[derive(Accounts)]
