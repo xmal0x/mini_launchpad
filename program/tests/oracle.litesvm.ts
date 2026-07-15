@@ -24,7 +24,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ORACLE_PROGRAM_ID = new PublicKey(
-  "4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU"
+  "9yDqzwz6JMQ7Ny2DfQnjcf9nyAvtVo7bwtTmgkriymWD"
 );
 const ORACLE_SO = path.resolve(__dirname, "../target/deploy/sol_usd_oracle.so");
 const ORACLE_SEED = Buffer.from("oracle_state");

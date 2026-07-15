@@ -29,10 +29,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ORACLE_PROGRAM_ID = new PublicKey(
-  "4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU"
+  "9yDqzwz6JMQ7Ny2DfQnjcf9nyAvtVo7bwtTmgkriymWD"
 );
 const MINTER_PROGRAM_ID = new PublicKey(
-  "E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE"
+  "GenHvpz4LTyPmo5scRuKUihCHy12PjNDn2RvNiq5gniq"
 );
 
 const ORACLE_SO = path.resolve(__dirname, "../target/deploy/sol_usd_oracle.so");
